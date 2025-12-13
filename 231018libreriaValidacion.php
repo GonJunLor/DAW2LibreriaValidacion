@@ -5,7 +5,8 @@
  *
  * Fichero con la clase validacionFormulario, que contiene funciones para validar los campos de los formularios
  *
- * PHP version 7.0
+ * @require PHP version 7.0
+ * @dependency mbstring
  */
 
 /**
@@ -14,11 +15,13 @@
  * 
  * Clase de validacion de formularios que contiene las funciones necesarias para validar los campos de un formulario.
  * 
+ * @author Version 1.7 Véro Grué y Gonzalo Junquera
  * @author Version 1.6 Javier Nieto y Cristina Nuñez
  * @author Versión 1.3 Adrián Cando Oviedo
  * @category Validacion
  * @package  Validacion
  * @source ClaseValidacion.php
+ * @since 1.7 13/12/2025 Añadidas funciones comprobarFloatMonetarioES() y comprobarCadenaEspecifica(). Modificación funciones comprobarMaxTamanio() y comprobarMinTamanio().
  * @since 1.6 30/11/2020 Mejoras en las funciones comprobarEnter(), comprobarFloat(), validarPassword()
  * @since 1.5 mejorada la ortografía de los mensajes de error
  * se escribian cada vez que querías mostrarlos ahora ya los devuelve cada función a la que se ha llamado sin tener que escribir nada.
@@ -416,7 +419,7 @@ class validacionFormularios {  //ELIMINA EL METODO VALIDATEDATE Y LO INCLUYE EN 
      */
     public static function comprobarMaxTamanio($cadena, $tamanio) {
         $mensajeError = null;
-        if (strlen($cadena) > $tamanio) {
+        if (mb_strlen($cadena, 'UTF-8') > $tamanio) {
             $mensajeError = " El tamaño máximo es de " . $tamanio . " caracteres.";
         }
         return $mensajeError;
@@ -440,7 +443,7 @@ class validacionFormularios {  //ELIMINA EL METODO VALIDATEDATE Y LO INCLUYE EN 
      */
     public static function comprobarMinTamanio($cadena, $tamanio) {
         $mensajeError = null;
-        if (strlen($cadena) < $tamanio && strlen($cadena) > 0) { //AÑADIDA SEGUNDA COMPROBACIÓN. Para que cuando el campo esté vacío no muestre este mensaje, sólo cuando haya mínimo 1 caracter para advertir del tamaño mínimo
+        if (mb_strlen($cadena, 'UTF-8') < $tamanio && mb_strlen($cadena, 'UTF-8') > 0) { //AÑADIDA SEGUNDA COMPROBACIÓN. Para que cuando el campo esté vacío no muestre este mensaje, sólo cuando haya mínimo 1 caracter para advertir del tamaño mínimo
             $mensajeError = " El tamaño mínimo es de " . $tamanio . " caracteres.";
         }
         return $mensajeError;
