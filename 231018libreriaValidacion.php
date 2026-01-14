@@ -15,12 +15,14 @@
  * 
  * Clase de validacion de formularios que contiene las funciones necesarias para validar los campos de un formulario.
  * 
+ * @author Version 1.8 Jesús Temprano
  * @author Version 1.7 Véro Grué y Gonzalo Junquera
  * @author Version 1.6 Javier Nieto y Cristina Nuñez
  * @author Versión 1.3 Adrián Cando Oviedo
  * @category Validacion
  * @package  Validacion
  * @source ClaseValidacion.php
+ * @since 1.8 17/12/2025 Corregido error que hacia que comprobarAlfabetico() y comprobarAlfaNumerico() devolvieran un string cuando deveria devolver null al ser corrtas.
  * @since 1.7 13/12/2025 Añadidas funciones comprobarFloatMonetarioES() y comprobarCadenaEspecifica(). Modificación funciones comprobarMaxTamanio() y comprobarMinTamanio().
  * @since 1.6 30/11/2020 Mejoras en las funciones comprobarEnter(), comprobarFloat(), validarPassword()
  * @since 1.5 mejorada la ortografía de los mensajes de error
@@ -45,9 +47,11 @@ class validacionFormularios {  //ELIMINA EL METODO VALIDATEDATE Y LO INCLUYE EN 
      * Funcion que compueba si el parametro recibido esta compuesto por caracteres alfabeticos
      * 
      * @author Adrián Cando Oviedo
+     * @author Jesús Temprano Gallego
+     * @version 1.1 Corregido error que hacia que devolviera un string cuando deveria devolver null.
      * @version 1.0 He eliminado todos los if innecesrios que había simplificandolo a llamar a las funciones internas de errores que devuelven un error si le hay
      * concatenando esos errores en una cadena. Y comprobando que está vacío siempre que sea obligatorio. He añadido algunos comentarios explicando los nuevos cambios.
-     * @since 2018-10-23
+     * @since 2025-12-17
      * @param string $cadena Cadena que se va a comprobar.
      * @param int $maxTamanio Tamaño máximo de la cádena.
      * @param int $minTamanio Tamaño mínimo de la cadena.
@@ -70,8 +74,13 @@ class validacionFormularios {  //ELIMINA EL METODO VALIDATEDATE Y LO INCLUYE EN 
         if (!preg_match($patron_texto, $cadena) && !empty($cadena)) {
             $mensajeError = " Solo se admiten letras.";
         }
-        $mensajeError .= self::comprobarMaxTamanio($cadena, $maxTamanio);
-        $mensajeError .= self::comprobarMinTamanio($cadena, $minTamanio);
+        // Concatena el error solo si la comprobacion de tamaño devuelve uno
+        if ($error = self::comprobarMaxTamanio($cadena, $maxTamanio)) {
+            $mensajeError .= $error;
+        }
+        if ($error = self::comprobarMinTamanio($cadena, $minTamanio)) {
+            $mensajeError .= $error;
+        }
         return $mensajeError;
     }
 
@@ -85,9 +94,11 @@ class validacionFormularios {  //ELIMINA EL METODO VALIDATEDATE Y LO INCLUYE EN 
      * Funcion que compueba si el parametro recibido esta compuesto por caracteres alfabeticos y numericos conjuntamente.
      *         
      * @author Adrián Cando Oviedo
+     * @author Jesús Temprano Gallego
+     * @version 1.1 Corregido error que hacia que devolviera un string cuando deveria devolver null.
      * @version 1.0 He eliminado todos los if innecesrios que había simplificandolo a llamar a las funciones internas de errores que devuelven un error si le hay
      * concatenando esos errores en una cadena. Y comprobando que está vacío siempre que sea obligatorio. He añadido algunos comentarios explicando los nuevos cambios.
-     * @since 2018-10-23
+     * @since 2025-12-17
      * @param string $cadena Cadena que se va a comprobar.
      * @param int $maxTamanio Tamaño máximo de la cádena.
      * @param int $minTamanio Tamaño mínimo de la cadena.
@@ -101,8 +112,13 @@ class validacionFormularios {  //ELIMINA EL METODO VALIDATEDATE Y LO INCLUYE EN 
         if ($obligatorio == 1 && $cadena != '0') {
             $mensajeError = self::comprobarNoVacio($cadena);
         }
-        $mensajeError .= self::comprobarMaxTamanio($cadena, $maxTamanio);
-        $mensajeError .= self::comprobarMinTamanio($cadena, $minTamanio);
+         // Concatena el error solo si la comprobacion de tamaño devuelve uno
+        if ($error = self::comprobarMaxTamanio($cadena, $maxTamanio)) {
+            $mensajeError .= $error;
+        }
+        if ($error = self::comprobarMinTamanio($cadena, $minTamanio)) {
+            $mensajeError .= $error;
+        }
         return $mensajeError;
     }
 
