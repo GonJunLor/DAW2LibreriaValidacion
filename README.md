@@ -1,6 +1,6 @@
 # LIBRERÍA DE VALIDACIÓN DE DAW2
 
-Version 1.7.
+Version 1.8.
 
 ## Descripción
 Clase de validacion de formularios que contiene las funciones necesarias para validar los campos de un formulario.
@@ -11,6 +11,8 @@ Clase de validacion de formularios que contiene las funciones necesarias para va
 >Extensión mbstring, instalamos el módulo phpX.X-mbstring según la versión de php que tengamos.
 
 ## Versiones
+>1.8 17/12/2025 Corregido error que hacia que comprobarAlfabetico() y comprobarAlfaNumerico() devolvieran un string cuando deveria devolver null al ser corrtas.
+
 >1.7 13/12/2025 Añadidas funciones comprobarFloatMonetarioES() y comprobarCadenaEspecifica(). Modificación funciones comprobarMaxTamanio() y comprobarMinTamanio().
 
 >1.6 30/11/2020 Mejoras en las funciones comprobarEnter(), comprobarFloat(), validarPassword().
@@ -28,10 +30,13 @@ Clase de validacion de formularios que contiene las funciones necesarias para va
 ## Reconocimiento
 Creada por alumnos del IES Los Sauces.
 
+>Version 1.8 Jesús Temprano
+
 >Version 1.7 Véro Grué y Gonzalo Junquera.
 
 >Version 1.6 Javier Nieto y Cristina Nuñez.
 
 >Versión 1.3 Adrián Cando Oviedo.
+
 
 @copyright 2018-2025 DAW2.
